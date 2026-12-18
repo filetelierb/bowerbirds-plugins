@@ -14,7 +14,7 @@ The plugins point at the **dev** API, `https://api.dev.bowerbirds.app/mcp`. Prod
 
 The first time the agent calls a Bowerbirds tool, its client opens a Bowerbirds sign-in page in your browser. You sign in and approve, and that's it: there is nothing else to pick, no workspace and no permission level. From then on the agent acts **as you**, with exactly your permissions. It sees the buckets you can see, it can change only what you can change, and what it writes (records, comments, moves) is attributed to you.
 
-Tools that work inside a workspace take an optional `workspace_id`. Without it they use your personal workspace. Give the agent a shared workspace's id when you want it to work there.
+Tools that work inside a workspace take an optional `workspace_id`. Without it they use your personal workspace. To work in a shared workspace, name it: the agent finds its id with `list_workspaces`.
 
 To disconnect an agent, sign out its connection from the list of signed-in devices and sessions in the Bowerbirds app.
 
@@ -46,7 +46,7 @@ These are the MCP server's tools. The skill describes each one in detail.
 
 | Area | Tools |
 | --- | --- |
-| Buckets and directories | `list_buckets`, `list_directories`, `create_directory`, `update_directory`, `delete_directory` (empty directories only) |
+| Workspaces, buckets and directories | `list_workspaces`, `list_buckets`, `list_directories`, `create_directory`, `update_directory`, `delete_directory` (empty directories only) |
 | Records | `list_records`, `search_records` (full text over titles, contents, tags and comments), `get_record` (files with five-minute download URLs, comments, small images inline) |
 | Filing | `add_record` (a note, a capture, files; without a bucket it goes to the workspace inbox), `complete_upload` (after sending a declared file's bytes), `update_record` |
 | Organising | `move_records` (to another directory or bucket), `trash_records` (restorable for 30 days) |

@@ -9,7 +9,7 @@ Bowerbirds is where people file annotated screenshots (captures), screen recordi
 
 ## Where things live
 
-- A **workspace** holds buckets. Every person has a personal workspace and may belong to shared ones. Tools that work inside a workspace take an optional `workspace_id`. Without it they use the person's **personal workspace**. No tool lists workspaces: when the person means a shared workspace, ask them for its id (`wsp_...`).
+- A **workspace** holds buckets. Every person has a personal workspace and may belong to shared ones. Tools that work inside a workspace take an optional `workspace_id`. Without it they use the person's **personal workspace**. `list_workspaces` lists the ones the person belongs to; when they name a shared workspace, find its id there.
 - A **bucket** is a top-level container. Name it with `bucket`, which takes either its id (`bkt_...`) or its slug (`bugs`, `acme-site`). Kinds: `regular` (made by people), `intake` (belongs to one publishable key and receives submissions from a website), and `inbox` (one per workspace, slug `inbox`, where records without a destination land).
 - A **directory** is a folder inside a bucket. Where a tool asks for one, send `directory_id` (`dir_...`) or `path` (names joined with `/` from the bucket root, for example `Clients/Acme/Bugs`), never both. An absent or empty path means the bucket root.
 - Lists are paged: pass the answer's `next_cursor` as `cursor` until it is `null`.
@@ -26,6 +26,7 @@ A record has `id` (`rec_...`), `bucket_id`, `directory_id`/`directory_path`, `ki
 
 ## Reading
 
+- `list_workspaces` (no arguments): `{data: [{id, name, personal, role}]}`, the workspaces the person is a member of, personal first. `role` is `owner`, `admin` or `member`.
 - `list_buckets` (`workspace_id?`, `kind?`): the buckets of the workspace.
 - `list_directories` (`bucket`, `path?` | `parent_id?`): a bucket's directories, flat with their `path`, or the one at `path`, or the direct children of `parent_id` (`root` for the top level).
 - `list_records` (`bucket`, `directory_id?` | `path?`, `recursive?` = true, `kind?` [a list], `state?` = `live` | `trashed` | `all`, `limit?` ≤ 200): a bucket's records, newest first. With `recursive` it covers the whole subtree. Without a directory it covers the whole bucket. With `recursive: false` it covers only that directory's own records (the root's when no directory is given).

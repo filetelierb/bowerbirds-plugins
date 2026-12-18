@@ -8,7 +8,7 @@ Arguments: $ARGUMENTS
 
 File the records of the named Bowerbirds bucket into Linear: one issue per distinct bug or request, never a duplicate. Afterwards, leave a comment on each record pointing at its issue, so the next run skips it. You need two MCP servers: `bowerbirds` (this plugin) and the person's own Linear MCP server. If no Linear tools are available, stop and say so: this command does not configure Linear.
 
-The first argument is the bucket slug. It is resolved in the person's personal workspace unless they named a shared one; in that case pass its `workspace_id` to the Bowerbirds tools. `--team <key>` names the Linear team. Without it, list the Linear teams: use the only one if there is just one, otherwise ask the person which team to use before writing anything.
+The first argument is the bucket slug. It is resolved in the person's personal workspace unless they named a shared one; in that case pass its `workspace_id` to the Bowerbirds tools (find it by name with `list_workspaces`). `--team <key>` names the Linear team. Without it, list the Linear teams: use the only one if there is just one, otherwise ask the person which team to use before writing anything.
 
 ## Rules
 

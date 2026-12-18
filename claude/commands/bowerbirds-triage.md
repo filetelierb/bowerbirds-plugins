@@ -6,7 +6,7 @@ argument-hint: <bucket-slug> [--kind capture,note] [--path dir/sub]
 
 Arguments: $ARGUMENTS
 
-Work through the records in the named Bowerbirds bucket that this flow has not handled yet, and act on each one in the repository you are in. The bucket slug is resolved in the person's personal workspace unless they named a shared one; in that case pass its `workspace_id`.
+Work through the records in the named Bowerbirds bucket that this flow has not handled yet, and act on each one in the repository you are in. The bucket slug is resolved in the person's personal workspace unless they named a shared one; in that case pass its `workspace_id` (find it by name with `list_workspaces`).
 
 1. **Gather.** Call `list_records` with `bucket` set to the slug and any `kind` (a list) or `path` filter given. Page with `cursor` until `next_cursor` is `null`.
 2. **Skip what is already handled.** A record is handled when one of its comments contains `bowerbirds-triage`. A record with `comment_count: 0` cannot be handled yet. For the others, check with `list_comments`.
