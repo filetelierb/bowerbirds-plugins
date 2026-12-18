@@ -2,15 +2,15 @@
   "name": "bowerbirds",
   "owner": { "name": "Bowerbirds" },
   "metadata": {
-    "description": "Bowerbirds for coding agents: captures, notes and recordings filed for you, reachable through the remote MCP door.",
-    "version": "1.6.0"
+    "description": "Bowerbirds for coding agents: captures, recordings, notes and files filed for you, reachable through the Bowerbirds MCP server.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "bowerbirds",
       "source": "./claude",
-      "description": "Work a Bowerbirds workspace from Claude Code through the remote MCP door, authorized in your browser.",
-      "version": "1.6.0",
+      "description": "Work Bowerbirds from Claude Code through its MCP server, signed in as you through OAuth in your browser.",
+      "version": "2.0.0",
       "category": "productivity"
     }
   ]

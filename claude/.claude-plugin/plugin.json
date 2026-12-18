@@ -1,7 +1,7 @@
 {
   "name": "bowerbirds",
-  "version": "1.6.0",
-  "description": "Work a Bowerbirds workspace from Claude Code: fetch annotated captures, notes and recordings, file new ones, move and trash records, sign what you handled, and route your buckets as their external router — through the remote MCP door, authorized in your browser.",
+  "version": "2.0.0",
+  "description": "Work Bowerbirds from Claude Code: read buckets, captures, recordings and notes with their files and comments, search them, file new records, comment, move and trash - through the Bowerbirds MCP server, signed in as you through OAuth in your browser. Includes /bowerbirds-triage and /bowerbirds-to-linear.",
   "author": { "name": "Bowerbirds" },
   "homepage": "https://bowerbirds.app",
   "keywords": ["bowerbirds", "captures", "screenshots", "mcp", "context"]
